@@ -9,22 +9,22 @@ export function Hero({ onGetStarted }: HeroProps) {
   return (
     <section className="relative overflow-hidden gradient-hero py-20 md:py-32">
       {/* Background pattern */}
-      <div className="absolute inset-0 opacity-10">
+      <div className="absolute inset-0 opacity-5">
         <div
           className="absolute inset-0"
           style={{
-            backgroundImage: `radial-gradient(circle at 2px 2px, currentColor 1px, transparent 0)`,
-            backgroundSize: "40px 40px",
+            backgroundImage: `radial-gradient(circle at 2px 2px, hsl(168 76% 72%) 1px, transparent 0)`,
+            backgroundSize: "48px 48px",
           }}
         />
       </div>
       
-      {/* Glow effects */}
-      <div className="absolute top-1/2 left-1/4 w-96 h-96 bg-primary/20 rounded-full blur-3xl" />
+      {/* Glow effects - Salla mint accent */}
+      <div className="absolute top-1/2 left-1/4 w-96 h-96 bg-accent/15 rounded-full blur-3xl" />
       <div className="absolute top-1/3 right-1/4 w-64 h-64 bg-accent/20 rounded-full blur-3xl" />
       
       <div className="relative max-w-4xl mx-auto px-6 text-center">
-        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 text-primary-foreground/80 text-sm mb-8 animate-fade-in">
+        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-accent/20 border border-accent/30 text-accent text-sm mb-8 animate-fade-in font-medium">
           <Sparkles className="w-4 h-4" />
           AI-Powered Test Automation
         </div>
@@ -32,7 +32,7 @@ export function Hero({ onGetStarted }: HeroProps) {
         <h1 className="text-4xl md:text-6xl font-bold text-primary-foreground mb-6 leading-tight animate-fade-in">
           Generate Playwright Tests
           <br />
-          <span className="text-gradient">With AI Assistance</span>
+          <span className="text-accent">With AI Assistance</span>
         </h1>
         
         <p className="text-lg md:text-xl text-primary-foreground/70 mb-10 max-w-2xl mx-auto animate-fade-in">
@@ -54,7 +54,7 @@ export function Hero({ onGetStarted }: HeroProps) {
             { value: "10min", label: "Average Time" },
           ].map((stat) => (
             <div key={stat.label} className="text-center">
-              <div className="text-2xl md:text-3xl font-bold text-primary-foreground">
+              <div className="text-2xl md:text-3xl font-bold text-accent">
                 {stat.value}
               </div>
               <div className="text-sm text-primary-foreground/60">{stat.label}</div>
