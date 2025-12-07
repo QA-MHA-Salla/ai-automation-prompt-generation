@@ -90,8 +90,8 @@ export function ApisStep() {
                 </div>
                 <div className="space-y-2">
                   <Label>Description</Label>
-                  <Input
-                    placeholder="Creates a new conditional offer"
+                  <Textarea
+                    placeholder="Give all details about your API"
                     value={api.description}
                     onChange={(e) => updateApi(index, "description", e.target.value)}
                   />

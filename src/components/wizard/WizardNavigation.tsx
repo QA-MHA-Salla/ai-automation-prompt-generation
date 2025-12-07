@@ -1,6 +1,6 @@
 import { usePrompt } from "@/contexts/PromptContext";
 import { Button } from "@/components/ui/button";
-import { ChevronLeft, ChevronRight, Sparkles } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 
 export function WizardNavigation() {
   const { currentStep, setCurrentStep, totalSteps } = usePrompt();
@@ -33,15 +33,10 @@ export function WizardNavigation() {
         Step {currentStep + 1} of {totalSteps}
       </div>
       
-      {currentStep < totalSteps - 1 ? (
+      {currentStep < totalSteps - 1 && (
         <Button variant="gradient" onClick={handleNext} className="gap-2">
           Next
           <ChevronRight className="w-4 h-4" />
-        </Button>
-      ) : (
-        <Button variant="hero" className="gap-2">
-          <Sparkles className="w-4 h-4" />
-          Generate Prompt
         </Button>
       )}
     </div>

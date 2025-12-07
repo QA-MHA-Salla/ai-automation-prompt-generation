@@ -15,13 +15,13 @@ export function Header() {
         </div>
         
         <a
-          href="https://github.com"
+          href="https://github.com/SallaApp/Automation-Test-Store-Playwright"
           target="_blank"
           rel="noopener noreferrer"
           className="flex items-center gap-2 px-4 py-2 rounded-lg bg-primary text-primary-foreground hover:bg-primary/90 transition-colors text-sm font-medium"
         >
           <Github className="w-4 h-4" />
-          <span className="hidden sm:inline">View on GitHub</span>
+          <span className="hidden sm:inline">Go To Playwright Automation Repository</span>
         </a>
       </div>
     </header>
