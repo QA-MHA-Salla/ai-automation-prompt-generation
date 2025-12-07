@@ -80,10 +80,12 @@ export function generatePrompt(data: PromptData): string {
         sections.push("```");
         sections.push("");
       }
+      if (api.endpointPath) {
+        sections.push(`This API endpoint should be created in: ${api.endpointPath}`);
+        sections.push("Create const for endpoint in endpoints\\dashboard\\routes.ts and use existing base_url");
+        sections.push("");
+      }
     });
-    sections.push("All API endpoints should be created in functions in: endpoints\\dashboard\\ConditionalOffersEndpoints.ts");
-    sections.push("Create const for endpoint in endpoints\\dashboard\\routes.ts and use existing base_url");
-    sections.push("");
   }
 
   // Test Cases Section
@@ -135,18 +137,19 @@ export function generatePrompt(data: PromptData): string {
   // Assertions Instructions Section
   sections.push("### **Assertions instructions**");
   sections.push("");
-  if (data.cartPageAssertions) {
-    sections.push("**Cart page assertions:**");
-    sections.push(data.cartPageAssertions);
-    sections.push("");
+  
+  if (data.pageAssertions && data.pageAssertions.length > 0) {
+    data.pageAssertions.forEach((assertion) => {
+      if (assertion.pageName && assertion.instructions) {
+        sections.push(`**${assertion.pageName} assertions:**`);
+        sections.push(assertion.instructions);
+        sections.push("");
+      }
+    });
   }
-  if (data.checkoutPageAssertions) {
-    sections.push("**Checkout page assertions:**");
-    sections.push(data.checkoutPageAssertions);
-    sections.push("");
-  }
+  
   if (data.customAssertions) {
-    sections.push("**Additional assertions:**");
+    sections.push("**Global assertion notes:**");
     sections.push(data.customAssertions);
     sections.push("");
   }
@@ -183,7 +186,7 @@ export function generatePrompt(data: PromptData): string {
     sections.push("for test patterns and the use of imports, functions, and assertions.");
     sections.push("");
   }
-  sections.push("No need to create any new page object, you can use existing ones:");
+  sections.push("Existing page objects to use:");
   sections.push(data.pageObjects);
   sections.push("");
   sections.push("Make sure to get any needed function from any page object before creating duplications.");
@@ -191,6 +194,16 @@ export function generatePrompt(data: PromptData): string {
   if (data.existingFunctions) {
     sections.push("Existing functions that will be needed:");
     sections.push(data.existingFunctions);
+    sections.push("");
+  }
+  if (data.newFunctions) {
+    sections.push("New functions to create:");
+    sections.push(data.newFunctions);
+    sections.push("");
+  }
+  if (data.newPageObjects) {
+    sections.push("New page objects to create:");
+    sections.push(data.newPageObjects);
     sections.push("");
   }
   if (data.customResources) {

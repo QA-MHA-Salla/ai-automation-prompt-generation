@@ -45,13 +45,6 @@ export function Hero({ onGetStarted }: HeroProps) {
             Start Building Tests
             <ArrowDown className="w-5 h-5" />
           </Button>
-          <Button
-            variant="ghost"
-            size="lg"
-            className="text-primary-foreground/80 hover:text-primary-foreground hover:bg-primary-foreground/10"
-          >
-            Watch Tutorial
-          </Button>
         </div>
         
         <div className="mt-16 grid grid-cols-3 gap-8 max-w-lg mx-auto animate-fade-in">
