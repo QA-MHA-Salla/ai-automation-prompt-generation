@@ -36,12 +36,12 @@ export interface PromptData {
   
   // Store
   storeName: string;
-  storeType: string;
+  userName: string;
   customStoreNotes: string;
   
   // Fixtures
+  useWebTestFixture: boolean;
   fixturesCode: string;
-  useDefaultFixtures: boolean;
   
   // Products
   products: Product[];
@@ -77,13 +77,6 @@ export interface PromptData {
   extraNotes: string;
 }
 
-export const storeDefaults: Record<string, string> = {
-  classic: "automationworld",
-  payment: "paymentautomation",
-  special: "specialplanstore",
-  custom: "",
-};
-
 export const defaultPromptData: PromptData = {
   featureName: "",
   featureDescription: "",
@@ -91,8 +84,9 @@ export const defaultPromptData: PromptData = {
   relatedFeatures: "",
   baseUrl: "https://web.beta.salla.group",
   storeName: "automationworld",
-  storeType: "classic",
+  userName: "AUTO_1_AUTH_1",
   customStoreNotes: "",
+  useWebTestFixture: true,
   fixturesCode: `webTest.use({
     testArgs: {
         userNames: FileFacilitator.getUserNames().AUTO_1_AUTH_1,
@@ -100,7 +94,6 @@ export const defaultPromptData: PromptData = {
         isDonationStore: false,
     },
 });`,
-  useDefaultFixtures: true,
   products: [{ name: "", url: "", productId: "" }],
   hasApis: false,
   apis: [],

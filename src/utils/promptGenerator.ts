@@ -49,16 +49,21 @@ export function generatePrompt(data: PromptData): string {
   // Store Section
   sections.push("### **Store**");
   sections.push(data.storeName);
+  sections.push("");
+  sections.push(`User: ${data.userName}`);
   if (data.customStoreNotes) {
+    sections.push("");
     sections.push(data.customStoreNotes);
   }
   sections.push("");
 
   // Fixtures Section
-  sections.push("### **Fixtures and test arguments**");
-  sections.push("");
-  sections.push(data.fixturesCode);
-  sections.push("");
+  if (data.useWebTestFixture && data.fixturesCode) {
+    sections.push("### **Fixtures and test arguments**");
+    sections.push("");
+    sections.push(data.fixturesCode);
+    sections.push("");
+  }
 
   // APIs Section (if applicable)
   if (data.hasApis && data.apis.length > 0) {
