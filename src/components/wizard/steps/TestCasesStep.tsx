@@ -14,7 +14,7 @@ export function TestCasesStep() {
     updatePromptData({
       testCases: [
         ...promptData.testCases,
-        { id: "", title: "", steps: "", payload: "" },
+        { id: "", testId: "", title: "", steps: "", payload: "" },
       ],
     });
   };
@@ -70,7 +70,7 @@ export function TestCasesStep() {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="space-y-2">
-                <Label>Test ID (Xray/Jira)</Label>
+                <Label>Test ID (Xray/Jira) *</Label>
                 <Input
                   placeholder="CHOD-8545"
                   value={testCase.id}
@@ -78,13 +78,22 @@ export function TestCasesStep() {
                 />
               </div>
               <div className="space-y-2">
-                <Label>Test Title</Label>
+                <Label>Test Identifier *</Label>
                 <Input
-                  placeholder="Conditional Offer (متصفح المتجر X)"
-                  value={testCase.title}
-                  onChange={(e) => updateTestCase(index, "title", e.target.value)}
+                  placeholder="AUTH1-001"
+                  value={testCase.testId}
+                  onChange={(e) => updateTestCase(index, "testId", e.target.value)}
                 />
               </div>
+            </div>
+
+            <div className="space-y-2">
+              <Label>Test Title *</Label>
+              <Input
+                placeholder="Conditional Offer (متصفح المتجر X)"
+                value={testCase.title}
+                onChange={(e) => updateTestCase(index, "title", e.target.value)}
+              />
             </div>
 
             <div className="space-y-2">

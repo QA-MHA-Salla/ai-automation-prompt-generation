@@ -52,6 +52,13 @@ export function LocationStep() {
           </p>
         </div>
 
+        <div className="space-y-2 p-4 rounded-lg bg-muted/30 border border-border">
+          <Label className="text-sm font-medium">Full Test Path Preview</Label>
+          <p className="font-mono text-sm text-foreground">
+            {promptData.specFilePath}{promptData.specFilePath && !promptData.specFilePath.endsWith('\\') ? '\\' : ''}{promptData.specFileName || '[filename]'}
+          </p>
+        </div>
+
         <div className="space-y-2">
           <Label htmlFor="referenceFiles">Reference Spec Files</Label>
           <Textarea

@@ -72,23 +72,34 @@ export function generatePrompt(data: PromptData): string {
     data.apis.forEach((api) => {
       sections.push(`**${api.name}:**`);
       sections.push("");
-      sections.push(api.description);
-      sections.push("");
-      sections.push("```");
-      sections.push(api.curl);
-      sections.push("```");
-      sections.push("");
-      if (api.expectedResponse) {
-        sections.push("Expected response:");
-        sections.push("```json");
-        sections.push(api.expectedResponse);
+      if (api.isExistingApi) {
+        sections.push("This API already exists. Reference it from existing functions.");
+        sections.push("");
+      } else {
+        if (api.description) {
+          sections.push(api.description);
+          sections.push("");
+        }
+        if (api.apiBaseUrl) {
+          sections.push(`API Base URL: ${api.apiBaseUrl}`);
+          sections.push("");
+        }
+        sections.push("```");
+        sections.push(api.curl);
         sections.push("```");
         sections.push("");
-      }
-      if (api.endpointPath) {
-        sections.push(`This API endpoint should be created in: ${api.endpointPath}`);
-        sections.push("Create const for endpoint in endpoints\\dashboard\\routes.ts and use existing base_url");
-        sections.push("");
+        if (api.expectedResponse) {
+          sections.push("Expected response:");
+          sections.push("```json");
+          sections.push(api.expectedResponse);
+          sections.push("```");
+          sections.push("");
+        }
+        if (api.endpointPath) {
+          sections.push(`This API endpoint should be created in: ${api.endpointPath}`);
+          sections.push("Create const for endpoint in endpoints\\dashboard\\routes.ts and use existing base_url");
+          sections.push("");
+        }
       }
     });
   }
@@ -102,6 +113,12 @@ export function generatePrompt(data: PromptData): string {
   data.testCases.forEach((testCase, index) => {
     sections.push(`**Test Case ${index + 1}**`);
     sections.push("");
+    if (testCase.testId) {
+      sections.push(`Test ID: ${testCase.testId}`);
+    }
+    if (testCase.id) {
+      sections.push(`Xray/Jira ID: ${testCase.id}`);
+    }
     sections.push(`Title: ${testCase.title}`);
     if (testCase.payload) {
       sections.push("");
@@ -128,7 +145,8 @@ export function generatePrompt(data: PromptData): string {
   sections.push("");
   sections.push("Create the test in the following location:");
   sections.push("");
-  sections.push(`${data.specFilePath}${data.specFileName}`);
+  const separator = data.specFilePath && !data.specFilePath.endsWith("\\") ? "\\" : "";
+  sections.push(`${data.specFilePath}${separator}${data.specFileName}`);
   sections.push("");
   sections.push("Import all the needed resources from the project.");
   if (data.referenceFiles.length > 0) {
@@ -192,7 +210,13 @@ export function generatePrompt(data: PromptData): string {
     sections.push("");
   }
   sections.push("Existing page objects to use:");
-  sections.push(data.pageObjects);
+  if (data.selectedPageObjects && data.selectedPageObjects.length > 0) {
+    data.selectedPageObjects.forEach((pageObject) => {
+      sections.push(pageObject);
+    });
+  } else {
+    sections.push(data.pageObjects);
+  }
   sections.push("");
   sections.push("Make sure to get any needed function from any page object before creating duplications.");
   sections.push("");
@@ -218,13 +242,13 @@ export function generatePrompt(data: PromptData): string {
   sections.push("For everything related to data, product urls, ids, names, expected prices, etc. priority is to use: FileFacilitator and FileManager");
   sections.push("utils\\FileFacilitator.ts");
   sections.push("utils\\FileManager.ts");
-  sections.push(`Use can add data here and use it: test-data\\store\\store-test-data\\storeDataModule.json under "storeName": "${data.storeName}",`);
+  sections.push(`You can add data here and use it: test-data\\store\\store-test-data\\storeDataModule.json under storeName: ${data.storeName}`);
   sections.push("");
 
   // Locators Section
   sections.push("### **Locators Hints**");
   sections.push("");
-  sections.push("Some locators are already available on checkoutpage.ts and cartpage.ts and other page object pages.");
+  sections.push("Some locators are already available in existing page object files.");
   sections.push("");
   if (data.existingLocators) {
     sections.push("**Existing locators:**");

@@ -1,5 +1,6 @@
 export interface TestCase {
   id: string;
+  testId: string;
   title: string;
   steps: string;
   payload?: string;
@@ -11,6 +12,8 @@ export interface ApiEndpoint {
   description: string;
   expectedResponse: string;
   endpointPath: string;
+  apiBaseUrl: string;
+  isExistingApi: boolean;
 }
 
 export interface Product {
@@ -65,6 +68,7 @@ export interface PromptData {
   // Resources
   existingFunctions: string;
   pageObjects: string;
+  selectedPageObjects: string[];
   newFunctions: string;
   newPageObjects: string;
   customResources: string;
@@ -84,20 +88,20 @@ export const defaultPromptData: PromptData = {
   relatedFeatures: "",
   baseUrl: "https://web.beta.salla.group",
   storeName: "automationworld",
-  userName: "AUTO_1_AUTH_1",
+  userName: "AUTH_1_USER",
   customStoreNotes: "",
   useWebTestFixture: true,
   fixturesCode: `webTest.use({
     testArgs: {
-        userNames: FileFacilitator.getUserNames().AUTO_1_AUTH_1,
-        storeURL: data.automationWorldStore.store_url!,
+        userNames: FileFacilitator.getUserNames().AUTH_1_USER,
+        storeURL: data.automationworldStore.store_url!,
         isDonationStore: false,
     },
 });`,
   products: [{ name: "", url: "", productId: "" }],
   hasApis: false,
   apis: [],
-  testCases: [{ id: "", title: "", steps: "", payload: "" }],
+  testCases: [{ id: "", testId: "", title: "", steps: "", payload: "" }],
   specFilePath: "tests\\store-tests\\authenticated-test-cases\\auto1-auth01\\",
   specFileName: "",
   referenceFiles: [
@@ -111,6 +115,7 @@ export const defaultPromptData: PromptData = {
 checkoutpage.ts
 cartpage.ts 
 productDetailPage.ts`,
+  selectedPageObjects: [],
   newFunctions: "",
   newPageObjects: "",
   customResources: "",
