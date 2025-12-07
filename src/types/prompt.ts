@@ -10,12 +10,18 @@ export interface ApiEndpoint {
   curl: string;
   description: string;
   expectedResponse: string;
+  endpointPath: string;
 }
 
 export interface Product {
   name: string;
   url: string;
   productId: string;
+}
+
+export interface PageAssertion {
+  pageName: string;
+  instructions: string;
 }
 
 export interface PromptData {
@@ -53,13 +59,14 @@ export interface PromptData {
   referenceFiles: string[];
   
   // Assertions
-  cartPageAssertions: string;
-  checkoutPageAssertions: string;
+  pageAssertions: PageAssertion[];
   customAssertions: string;
   
   // Resources
   existingFunctions: string;
   pageObjects: string;
+  newFunctions: string;
+  newPageObjects: string;
   customResources: string;
   
   // Locators
@@ -69,6 +76,13 @@ export interface PromptData {
   // Extra
   extraNotes: string;
 }
+
+export const storeDefaults: Record<string, string> = {
+  classic: "automationworld",
+  payment: "paymentautomation",
+  special: "specialplanstore",
+  custom: "",
+};
 
 export const defaultPromptData: PromptData = {
   featureName: "",
@@ -97,14 +111,15 @@ export const defaultPromptData: PromptData = {
     "tests\\store-tests\\authenticated-test-cases\\auto1-auth01\\001-auth1-create-order-e2e.spec.ts",
     "tests\\store-tests\\authenticated-test-cases\\auto1-auth01\\002-auth1-order-details-inCheckout.spec.ts"
   ],
-  cartPageAssertions: "",
-  checkoutPageAssertions: "",
+  pageAssertions: [{ pageName: "", instructions: "" }],
   customAssertions: "",
   existingFunctions: "",
   pageObjects: `homepage.ts
 checkoutpage.ts
 cartpage.ts 
 productDetailPage.ts`,
+  newFunctions: "",
+  newPageObjects: "",
   customResources: "",
   existingLocators: "",
   newLocators: "",

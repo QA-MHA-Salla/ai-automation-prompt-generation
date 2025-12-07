@@ -1,10 +1,34 @@
 import { usePrompt } from "@/contexts/PromptContext";
 import { Label } from "@/components/ui/label";
+import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import { Button } from "@/components/ui/button";
 import { TipCard } from "../TipCard";
+import { Plus, Trash2 } from "lucide-react";
+import { PageAssertion } from "@/types/prompt";
 
 export function AssertionsStep() {
   const { promptData, updatePromptData } = usePrompt();
+
+  const addPageAssertion = () => {
+    updatePromptData({
+      pageAssertions: [
+        ...promptData.pageAssertions,
+        { pageName: "", instructions: "" },
+      ],
+    });
+  };
+
+  const removePageAssertion = (index: number) => {
+    const newAssertions = promptData.pageAssertions.filter((_, i) => i !== index);
+    updatePromptData({ pageAssertions: newAssertions });
+  };
+
+  const updatePageAssertion = (index: number, field: keyof PageAssertion, value: string) => {
+    const newAssertions = [...promptData.pageAssertions];
+    newAssertions[index] = { ...newAssertions[index], [field]: value };
+    updatePromptData({ pageAssertions: newAssertions });
+  };
 
   return (
     <div className="space-y-6 animate-fade-in">
@@ -19,54 +43,67 @@ export function AssertionsStep() {
         Explicit assertion instructions are crucial. Specify the exact text to verify, calculation formulas, and the order of elements. The more precise, the better the test quality.
       </TipCard>
 
-      <div className="space-y-6">
-        <div className="space-y-2">
-          <Label htmlFor="cartPageAssertions">Cart Page Assertions</Label>
-          <Textarea
-            id="cartPageAssertions"
-            placeholder={`For each product verify:
+      <div className="space-y-4">
+        {promptData.pageAssertions.map((assertion, index) => (
+          <div
+            key={index}
+            className="p-4 rounded-lg border border-border bg-card space-y-4"
+          >
+            <div className="flex items-center justify-between">
+              <h3 className="font-medium text-foreground">Page Assertion {index + 1}</h3>
+              {promptData.pageAssertions.length > 1 && (
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => removePageAssertion(index)}
+                  className="text-destructive hover:text-destructive hover:bg-destructive/10"
+                >
+                  <Trash2 className="w-4 h-4" />
+                </Button>
+              )}
+            </div>
+
+            <div className="space-y-2">
+              <Label>Page Name *</Label>
+              <Input
+                placeholder="e.g., Cart Page, Checkout Page, Product Details Page"
+                value={assertion.pageName}
+                onChange={(e) => updatePageAssertion(index, "pageName", e.target.value)}
+              />
+            </div>
+
+            <div className="space-y-2">
+              <Label>Assertion Instructions</Label>
+              <Textarea
+                placeholder={`Describe what should be verified on this page:
 - Offer title text: "حصلت على عرض (offerName)"
-- Discount text: "خصم X.XX" where X.XX is calculated as:
-  - Fixed: discount_amount
-  - Percentage: (product_price × quantity) × discount_percentage
-- Final product price = (quantity × price) - discount
-- Total cart discount = sum of all product discounts`}
-            className="min-h-[180px]"
-            value={promptData.cartPageAssertions}
-            onChange={(e) => updatePromptData({ cartPageAssertions: e.target.value })}
-          />
-        </div>
+- Discount text: "خصم X.XX" with correct calculations
+- Final price = (quantity × price) - discount
+- Order of elements to verify
+- Any specific locators or conditions`}
+                className="min-h-[180px]"
+                value={assertion.instructions}
+                onChange={(e) => updatePageAssertion(index, "instructions", e.target.value)}
+              />
+            </div>
+          </div>
+        ))}
 
-        <div className="space-y-2">
-          <Label htmlFor="checkoutPageAssertions">Checkout Page Assertions</Label>
-          <Textarea
-            id="checkoutPageAssertions"
-            placeholder={`Assertions in order details drawer:
-1. Open drawer before assertions
-2. Order of offers displayed:
-   - Coupon first
-   - Then conditional offer
-   - Then special offer
-3. Before offers: order summary with total price without offers
-4. After offers: shipping fees if applicable
-5. Last line: total = subtotal - coupon - conditional - special + shipping
-6. Close drawer before proceeding`}
-            className="min-h-[180px]"
-            value={promptData.checkoutPageAssertions}
-            onChange={(e) => updatePromptData({ checkoutPageAssertions: e.target.value })}
-          />
-        </div>
+        <Button variant="outline" onClick={addPageAssertion} className="w-full gap-2">
+          <Plus className="w-4 h-4" />
+          Add Another Page
+        </Button>
+      </div>
 
-        <div className="space-y-2">
-          <Label htmlFor="customAssertions">Additional Assertions</Label>
-          <Textarea
-            id="customAssertions"
-            placeholder="Any other specific assertions needed for your tests..."
-            className="min-h-[100px]"
-            value={promptData.customAssertions}
-            onChange={(e) => updatePromptData({ customAssertions: e.target.value })}
-          />
-        </div>
+      <div className="space-y-2">
+        <Label htmlFor="customAssertions">Global Assertion Notes</Label>
+        <Textarea
+          id="customAssertions"
+          placeholder="Any additional assertion rules that apply across all pages..."
+          className="min-h-[100px]"
+          value={promptData.customAssertions}
+          onChange={(e) => updatePromptData({ customAssertions: e.target.value })}
+        />
       </div>
     </div>
   );

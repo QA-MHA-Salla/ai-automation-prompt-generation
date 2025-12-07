@@ -4,6 +4,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { TipCard } from "../TipCard";
+import { storeDefaults } from "@/types/prompt";
 
 const storeTypes = [
   { value: "classic", label: "Classic Store", description: "Standard store with pro subscription" },
@@ -14,6 +15,13 @@ const storeTypes = [
 
 export function EnvironmentStep() {
   const { promptData, updatePromptData } = usePrompt();
+
+  const handleStoreTypeChange = (value: string) => {
+    updatePromptData({ 
+      storeType: value,
+      storeName: storeDefaults[value] || ""
+    });
+  };
 
   return (
     <div className="space-y-6 animate-fade-in">
@@ -46,7 +54,7 @@ export function EnvironmentStep() {
           <Label>Store Type</Label>
           <RadioGroup
             value={promptData.storeType}
-            onValueChange={(value) => updatePromptData({ storeType: value })}
+            onValueChange={handleStoreTypeChange}
             className="grid grid-cols-1 md:grid-cols-2 gap-3"
           >
             {storeTypes.map((type) => (

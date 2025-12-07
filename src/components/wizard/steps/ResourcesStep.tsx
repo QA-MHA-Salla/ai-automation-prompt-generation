@@ -21,19 +21,15 @@ export function ResourcesStep() {
 
       <div className="space-y-6">
         <div className="space-y-2">
-          <Label htmlFor="pageObjects">Page Objects to Use</Label>
+          <Label htmlFor="pageObjects">Existing Page Objects to Use</Label>
           <Textarea
             id="pageObjects"
-            placeholder={`homepage.ts
-checkoutpage.ts
-cartpage.ts 
-productDetailPage.ts`}
             className="min-h-[100px] font-mono text-sm"
             value={promptData.pageObjects}
             onChange={(e) => updatePromptData({ pageObjects: e.target.value })}
           />
-          <p className="text-xs text-muted-foreground">
-            List available page objects. No need to create new ones if existing ones have the needed functions.
+          <p className="text-xs text-muted-foreground italic">
+            Example: homepage.ts, checkoutpage.ts, cartpage.ts, productDetailPage.ts
           </p>
         </div>
 
@@ -65,6 +61,36 @@ await verifyCheckoutLastSteps(page, thankyouPage);`}
             className="min-h-[250px] font-mono text-sm"
             value={promptData.existingFunctions}
             onChange={(e) => updatePromptData({ existingFunctions: e.target.value })}
+          />
+        </div>
+
+        <div className="space-y-2">
+          <Label htmlFor="newFunctions">New Functions to Create</Label>
+          <Textarea
+            id="newFunctions"
+            placeholder={`Describe new functions that need to be created for these tests:
+
+// Function to verify conditional offer on cart page
+verifyConditionalOfferOnCart(offerName: string, expectedDiscount: number)
+
+// Function to verify offer not displayed
+verifyOfferNotDisplayed(offerName: string)`}
+            className="min-h-[120px] font-mono text-sm"
+            value={promptData.newFunctions}
+            onChange={(e) => updatePromptData({ newFunctions: e.target.value })}
+          />
+        </div>
+
+        <div className="space-y-2">
+          <Label htmlFor="newPageObjects">New Page Objects to Create</Label>
+          <Textarea
+            id="newPageObjects"
+            placeholder={`Describe any new page objects that need to be created:
+
+// conditionalOffersPage.ts - if a dedicated page for managing offers is needed`}
+            className="min-h-[80px] font-mono text-sm"
+            value={promptData.newPageObjects}
+            onChange={(e) => updatePromptData({ newPageObjects: e.target.value })}
           />
         </div>
 

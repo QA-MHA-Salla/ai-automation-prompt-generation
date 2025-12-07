@@ -15,7 +15,7 @@ export function ApisStep() {
     updatePromptData({
       apis: [
         ...promptData.apis,
-        { name: "", curl: "", description: "", expectedResponse: "" },
+        { name: "", curl: "", description: "", expectedResponse: "", endpointPath: "" },
       ],
     });
   };
@@ -96,6 +96,18 @@ export function ApisStep() {
                     onChange={(e) => updateApi(index, "description", e.target.value)}
                   />
                 </div>
+              </div>
+
+              <div className="space-y-2">
+                <Label>Endpoint File Path *</Label>
+                <Input
+                  placeholder="endpoints\dashboard\ConditionalOffersEndpoints.ts"
+                  value={api.endpointPath}
+                  onChange={(e) => updateApi(index, "endpointPath", e.target.value)}
+                />
+                <p className="text-xs text-muted-foreground">
+                  Path where this endpoint function should be created
+                </p>
               </div>
 
               <div className="space-y-2">

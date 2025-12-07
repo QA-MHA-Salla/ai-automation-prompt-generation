@@ -79,11 +79,11 @@ export function ReviewStep() {
           />
         </div>
 
-        <div className="flex gap-3">
+        <div className="flex gap-3 flex-wrap">
           <Button
             variant="gradient"
             onClick={copyToClipboard}
-            className="flex-1 gap-2"
+            className="flex-1 gap-2 min-w-[140px]"
           >
             {copied ? (
               <>
