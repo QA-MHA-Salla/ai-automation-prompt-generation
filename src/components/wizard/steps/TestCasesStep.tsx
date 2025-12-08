@@ -14,7 +14,7 @@ export function TestCasesStep() {
     updatePromptData({
       testCases: [
         ...promptData.testCases,
-        { id: "", testId: "", title: "", steps: "", payload: "" },
+        { id: "", title: "", steps: "", payload: "" },
       ],
     });
   };
@@ -68,23 +68,13 @@ export function TestCasesStep() {
               )}
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div className="space-y-2">
-                <Label>Test ID (Xray/Jira) *</Label>
-                <Input
-                  placeholder="CHOD-8545"
-                  value={testCase.id}
-                  onChange={(e) => updateTestCase(index, "id", e.target.value)}
-                />
-              </div>
-              <div className="space-y-2">
-                <Label>Test Identifier *</Label>
-                <Input
-                  placeholder="AUTH1-001"
-                  value={testCase.testId}
-                  onChange={(e) => updateTestCase(index, "testId", e.target.value)}
-                />
-              </div>
+            <div className="space-y-2">
+              <Label>Test ID (Xray/Jira) *</Label>
+              <Input
+                placeholder="CHOD-8545"
+                value={testCase.id}
+                onChange={(e) => updateTestCase(index, "id", e.target.value)}
+              />
             </div>
 
             <div className="space-y-2">
@@ -97,7 +87,7 @@ export function TestCasesStep() {
             </div>
 
             <div className="space-y-2">
-              <Label>Payload (if applicable)</Label>
+              <Label>Specific API Payloads for data creation (if applicable)</Label>
               <Textarea
                 placeholder='{"options": [...], "name": "${FakerRandomName}", ...}'
                 className="min-h-[100px] font-mono text-sm"

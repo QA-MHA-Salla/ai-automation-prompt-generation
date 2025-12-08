@@ -113,11 +113,8 @@ export function generatePrompt(data: PromptData): string {
   data.testCases.forEach((testCase, index) => {
     sections.push(`**Test Case ${index + 1}**`);
     sections.push("");
-    if (testCase.testId) {
-      sections.push(`Test ID: ${testCase.testId}`);
-    }
     if (testCase.id) {
-      sections.push(`Xray/Jira ID: ${testCase.id}`);
+      sections.push(`Test ID: ${testCase.id}`);
     }
     sections.push(`Title: ${testCase.title}`);
     if (testCase.payload) {

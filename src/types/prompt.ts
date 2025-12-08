@@ -1,6 +1,5 @@
 export interface TestCase {
   id: string;
-  testId: string;
   title: string;
   steps: string;
   payload?: string;
@@ -95,7 +94,7 @@ export const defaultPromptData: PromptData = {
   products: [{ name: "", url: "", productId: "" }],
   hasApis: false,
   apis: [],
-  testCases: [{ id: "", testId: "", title: "", steps: "", payload: "" }],
+  testCases: [{ id: "", title: "", steps: "", payload: "" }],
   specFilePath: "",
   specFileName: "",
   referenceFiles: [],
