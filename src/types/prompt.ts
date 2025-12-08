@@ -86,35 +86,23 @@ export const defaultPromptData: PromptData = {
   featureDescription: "",
   businessContext: "",
   relatedFeatures: "",
-  baseUrl: "https://web.beta.salla.group",
-  storeName: "automationworld",
-  userName: "AUTH_1_USER",
+  baseUrl: "",
+  storeName: "",
+  userName: "",
   customStoreNotes: "",
-  useWebTestFixture: true,
-  fixturesCode: `webTest.use({
-    testArgs: {
-        userNames: FileFacilitator.getUserNames().AUTH_1_USER,
-        storeURL: data.automationworldStore.store_url!,
-        isDonationStore: false,
-    },
-});`,
+  useWebTestFixture: false,
+  fixturesCode: "",
   products: [{ name: "", url: "", productId: "" }],
   hasApis: false,
   apis: [],
   testCases: [{ id: "", testId: "", title: "", steps: "", payload: "" }],
-  specFilePath: "tests\\store-tests\\authenticated-test-cases\\auto1-auth01\\",
+  specFilePath: "",
   specFileName: "",
-  referenceFiles: [
-    "tests\\store-tests\\authenticated-test-cases\\auto1-auth01\\001-auth1-create-order-e2e.spec.ts",
-    "tests\\store-tests\\authenticated-test-cases\\auto1-auth01\\002-auth1-order-details-inCheckout.spec.ts"
-  ],
+  referenceFiles: [],
   pageAssertions: [{ pageName: "", instructions: "" }],
   customAssertions: "",
   existingFunctions: "",
-  pageObjects: `homepage.ts
-checkoutpage.ts
-cartpage.ts 
-productDetailPage.ts`,
+  pageObjects: "",
   selectedPageObjects: [],
   newFunctions: "",
   newPageObjects: "",
