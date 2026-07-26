@@ -7,6 +7,27 @@ export function generatePrompt(data: PromptData): string {
   sections.push("### **Beginning of prompt**");
   sections.push("### **Task Description**");
   sections.push("");
+  if (data.useClaudeSkill) {
+    sections.push("Use the `salla-playwright-test-automation` Claude Skill installed in this repository (`.claude/skills/salla-playwright-test-automation/SKILL.md`) for your role, output expectations, and rules to avoid. This prompt only covers what's specific to this feature.");
+    sections.push("");
+  }
+
+  // Repository Pipeline Check — kept deliberately generic (no hardcoded command/agent
+  // names) so this prompt keeps working if the target repo's .claude config changes,
+  // and degrades cleanly for repos that have no .claude pipeline at all.
+  sections.push("### **Repository Pipeline Check**");
+  sections.push("");
+  sections.push("Before starting, check whether this repository has a `.claude` folder at its root.");
+  sections.push("- If it does, read the commands, agents, and skills defined there first. If one of its commands is built for authoring new automated test scenarios, use it as your primary workflow — start with whichever agent that pipeline designates for planning, and let the rest of its flow (implementation, review, etc.) run as designed. Treat everything below as the input/requirements for that workflow, not a replacement for it.");
+  sections.push("- If there is no `.claude` folder, or nothing in it matches this kind of request, proceed directly using the sections below as your only instructions.");
+  sections.push("");
+
+  // Guardrails — always apply, whether or not a .claude pipeline is used above.
+  sections.push("### **Guardrails**");
+  sections.push("");
+  sections.push("- Do not create git branches, and do not commit or push any changes — even if a command or agent used above is technically capable of doing so on its own. Leave all git operations to me.");
+  sections.push("- Do not skip code review, linting, or verification steps (e.g. no `--no-verify` or equivalent skip flags), even if it would be faster.");
+  sections.push("");
 
   // Context Section
   sections.push("### **Context**");
@@ -22,6 +43,29 @@ export function generatePrompt(data: PromptData): string {
     sections.push("");
     sections.push(data.relatedFeatures);
   }
+
+  sections.push("");
+
+  // Routing & Scope Section
+  sections.push("### **Routing & Scope**");
+  sections.push("");
+  if (data.ticketKey) {
+    sections.push(`Ticket: ${data.ticketKey}`);
+  }
+  sections.push(`Module: ${data.moduleArea || "not specified — use the closest existing module tag"}`);
+  if (data.targetSurface) {
+    sections.push(`Target: ${data.targetSurface === "storefront" ? "Storefront" : "Dashboard"}`);
+  }
+  sections.push(`Priority: ${data.priority === "smoke" ? "Smoke-gate test (@T-Smoke)" : "Full regression"}`);
+  if (data.isMultiMarket) {
+    sections.push(`Covers non-KSA market(s): ${data.multiMarketNotes || "(unspecified)"} — tag @MultiMarkets`);
+  }
+  sections.push(
+    data.fullSuiteVerification
+      ? "Run full-suite verification after implementation, not just the changed spec(s)."
+      : "Verify only the changed spec(s) (default) — no full-suite run needed."
+  );
+  sections.push("");
 
   // Products Section (if any)
   if (data.products.length > 0 && data.products[0].name) {
@@ -130,12 +174,14 @@ export function generatePrompt(data: PromptData): string {
     sections.push("");
   });
 
-  // Acting As Section (Static)
-  sections.push("### **You are acting as**");
-  sections.push("");
-  sections.push("You are an expert in test automation with playwright and your experience is focused in ecommerce platforms saas.");
-  sections.push("You own the task of covering these new scenarios with automated test scripts that follow the best practices of the existing playwright project. Follow the guide in: COPILOT.md");
-  sections.push("");
+  // Acting As Section (Static) — covered by the Claude Skill when installed
+  if (!data.useClaudeSkill) {
+    sections.push("### **You are acting as**");
+    sections.push("");
+    sections.push("You are an expert in test automation with playwright and your experience is focused in ecommerce platforms saas.");
+    sections.push("You own the task of covering these new scenarios with automated test scripts that follow the best practices of the existing playwright project. Follow the guide in: COPILOT.md");
+    sections.push("");
+  }
 
   // Test Location Section
   sections.push("### **Test Location**");
@@ -176,20 +222,22 @@ export function generatePrompt(data: PromptData): string {
   sections.push("Generic assertion instruction: Priority is to do locator assertion not generic assertion.");
   sections.push("");
 
-  // Don't Do Section (Static)
-  sections.push("### **Don't do or avoid the following**");
-  sections.push("");
-  sections.push("- Don't duplicate code. If there are some steps/codes that are the same for several tests please combine them in a function and call the function instead of repeating the code");
-  sections.push("- Don't create a huge generic function to use for all tests and inside the function add if(test id = XX) execute code A, if (test id = YY) execute code B");
-  sections.push("- Every function should have a business meaning. Don't create bulk functions without business meaning");
-  sections.push("- Don't use hard coded data, always use variables and FileFacilitator, FileManager");
-  sections.push("- Don't use hard waits");
-  sections.push("- Don't do steps I did not ask");
-  sections.push("- Don't skip steps I asked");
-  sections.push("- Before creating any new function make sure it is not existing");
-  sections.push("- Don't repeat code, add abstractions and arguments instead");
-  sections.push("- Don't ignore COPILOT.md");
-  sections.push("");
+  // Don't Do Section (Static) — covered by the Claude Skill when installed
+  if (!data.useClaudeSkill) {
+    sections.push("### **Don't do or avoid the following**");
+    sections.push("");
+    sections.push("- Don't duplicate code. If there are some steps/codes that are the same for several tests please combine them in a function and call the function instead of repeating the code");
+    sections.push("- Don't create a huge generic function to use for all tests and inside the function add if(test id = XX) execute code A, if (test id = YY) execute code B");
+    sections.push("- Every function should have a business meaning. Don't create bulk functions without business meaning");
+    sections.push("- Don't use hard coded data, always use variables and FileFacilitator, FileManager");
+    sections.push("- Don't use hard waits");
+    sections.push("- Don't do steps I did not ask");
+    sections.push("- Don't skip steps I asked");
+    sections.push("- Before creating any new function make sure it is not existing");
+    sections.push("- Don't repeat code, add abstractions and arguments instead");
+    sections.push("- Don't ignore COPILOT.md");
+    sections.push("");
+  }
 
   // Resources Section
   sections.push("### **Resources**");

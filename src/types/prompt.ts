@@ -32,7 +32,16 @@ export interface PromptData {
   featureDescription: string;
   businessContext: string;
   relatedFeatures: string;
-  
+
+  // Routing & Scope (drives how the target repo's .claude pipeline, if any, should treat this request)
+  ticketKey: string;
+  moduleArea: string;
+  targetSurface: "" | "storefront" | "dashboard";
+  priority: "smoke" | "regression";
+  isMultiMarket: boolean;
+  multiMarketNotes: string;
+  fullSuiteVerification: boolean;
+
   // Environment
   baseUrl: string;
   
@@ -78,6 +87,9 @@ export interface PromptData {
   
   // Extra
   extraNotes: string;
+
+  // Claude Skill
+  useClaudeSkill: boolean;
 }
 
 export const defaultPromptData: PromptData = {
@@ -85,6 +97,13 @@ export const defaultPromptData: PromptData = {
   featureDescription: "",
   businessContext: "",
   relatedFeatures: "",
+  ticketKey: "",
+  moduleArea: "",
+  targetSurface: "",
+  priority: "regression",
+  isMultiMarket: false,
+  multiMarketNotes: "",
+  fullSuiteVerification: false,
   baseUrl: "",
   storeName: "",
   userName: "",
@@ -108,5 +127,6 @@ export const defaultPromptData: PromptData = {
   customResources: "",
   existingLocators: "",
   newLocators: "",
-  extraNotes: ""
+  extraNotes: "",
+  useClaudeSkill: false
 };
